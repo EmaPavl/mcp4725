@@ -1,0 +1,69 @@
+<script type="text/javascript">
+    RED.nodes.registerType('mcp4725-out', {
+        category: 'output',
+        color: '#b7d8ff',
+        defaults: {
+            name: { value: "" },
+            device: { value: "", type: "mcp4725-config", required: true },
+            inputMode: { value: "raw", required: true },
+            storeEEPROM: { value: false },
+            clamp: { value: false }
+        },
+        inputs: 1,
+        outputs: 1,
+        icon: "bridge.svg",
+        label: function () {
+            return this.name || "mcp4725 out";
+        }
+    });
+</script>
+
+<script type="text/html" data-template-name="mcp4725-out">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="MCP4725 Output">
+    </div>
+
+    <div class="form-row">
+        <label for="node-input-device"><i class="fa fa-cog"></i> Device</label>
+        <input type="text" id="node-input-device">
+    </div>
+
+    <div class="form-row">
+        <label for="node-input-inputMode"><i class="fa fa-exchange"></i> Input mode</label>
+        <select id="node-input-inputMode">
+            <option value="raw">raw (0..4095)</option>
+            <option value="percent">percent (0..100)</option>
+            <option value="voltage">voltage (0..VDD)</option>
+        </select>
+    </div>
+
+    <div class="form-row">
+        <label for="node-input-storeEEPROM"><i class="fa fa-save"></i> Store EEPROM</label>
+        <input type="checkbox" id="node-input-storeEEPROM" style="display:inline-block; width:auto; vertical-align:middle;">
+    </div>
+
+    <div class="form-row">
+        <label for="node-input-clamp"><i class="fa fa-compress"></i> Clamp input</label>
+        <input type="checkbox" id="node-input-clamp" style="display:inline-block; width:auto; vertical-align:middle;">
+    </div>
+</script>
+
+<script type="text/html" data-help-name="mcp4725-out">
+    <p>Výstupný node pre MCP4725 DAC.</p>
+
+    <p><b>Input mode = raw</b><br>
+    Očakáva <code>msg.payload</code> ako celé číslo 0 až 4095.</p>
+
+    <p><b>Input mode = percent</b><br>
+    Očakáva <code>msg.payload</code> ako percentá 0 až 100.</p>
+
+    <p><b>Input mode = voltage</b><br>
+    Očakáva <code>msg.payload</code> ako napätie od 0 po VDD.</p>
+
+    <p><b>Store EEPROM</b><br>
+    Ak je zapnuté, hodnota sa uloží aj do EEPROM.</p>
+
+    <p><b>Clamp input</b><br>
+    Ak je zapnuté, hodnoty mimo rozsahu sa orežú na povolené minimum/maximum.</p>
+</script>

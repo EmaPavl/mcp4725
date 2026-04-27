@@ -1,0 +1,23 @@
+{
+  "name": "node-red-contrib-mcp4725",
+  "version": "1.0.0",
+  "description": "Node-RED nodes for MCP4725 DAC over I2C",
+  "main": "mcp4725-out.js",
+  "keywords": [
+    "node-red",
+    "mcp4725",
+    "i2c",
+    "dac",
+    "luckfox"
+  ],
+  "node-red": {
+    "nodes": {
+      "mcp4725-config": "mcp4725-config.js",
+      "mcp4725-out": "mcp4725-out.js"
+    }
+  },
+  "dependencies": {
+    "i2c-bus": "^5.2.3"
+  },
+  "license": "MIT"
+}

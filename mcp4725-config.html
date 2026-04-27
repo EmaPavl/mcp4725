@@ -1,0 +1,43 @@
+<script type="text/javascript">
+    RED.nodes.registerType('mcp4725-config', {
+        category: 'config',
+        defaults: {
+            name: { value: "" },
+            busNumber: { value: "2", required: true },
+            address: { value: "0x61", required: true },
+            vdd: { value: "3.3", required: true }
+        },
+        label: function () {
+            return this.name || ("MCP4725 " + this.address + " @ i2c-" + this.busNumber);
+        }
+    });
+</script>
+
+<script type="text/html" data-template-name="mcp4725-config">
+    <div class="form-row">
+        <label for="node-config-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-config-input-name" placeholder="MCP4725 DAC">
+    </div>
+
+    <div class="form-row">
+        <label for="node-config-input-busNumber"><i class="fa fa-random"></i> I2C Bus</label>
+        <input type="text" id="node-config-input-busNumber" placeholder="2">
+    </div>
+
+    <div class="form-row">
+        <label for="node-config-input-address"><i class="fa fa-microchip"></i> Address</label>
+        <input type="text" id="node-config-input-address" placeholder="0x61">
+    </div>
+
+    <div class="form-row">
+        <label for="node-config-input-vdd"><i class="fa fa-bolt"></i> VDD</label>
+        <input type="text" id="node-config-input-vdd" placeholder="3.3">
+    </div>
+</script>
+
+<script type="text/html" data-help-name="mcp4725-config">
+    <p>Konfiguračný node pre MCP4725 DAC.</p>
+    <p><b>I2C Bus</b> je číslo zbernice, napr. 2 pre /dev/i2c-2.</p>
+    <p><b>Address</b> je I2C adresa zariadenia, napr. 0x61.</p>
+    <p><b>VDD</b> je napájacie napätie modulu, napr. 3.3 V.</p>
+</script>
